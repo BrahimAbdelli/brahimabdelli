@@ -1,4 +1,4 @@
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import type { UseTranslationCommon } from 'src/types/types';
 
 import Card from '../cards/Card';

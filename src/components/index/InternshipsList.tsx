@@ -1,6 +1,6 @@
 import type React from 'react';
 
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 import Card from '../cards/Card';
 import CardGrid from '../cards/CardGrid';

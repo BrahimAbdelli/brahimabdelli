@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation';
 import { AiOutlineSearch } from 'react-icons/ai';
 
 import { useSiteSettingStore } from 'src/store/siteSetting';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import type { UseTranslationCommon } from 'src/types/types';
 
 interface SearchFormProps {

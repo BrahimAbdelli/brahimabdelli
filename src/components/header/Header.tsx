@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 
 import classNames from 'classnames';
 import { throttle } from 'lodash';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import Link from 'next/link';
 import { FaArrowRight } from 'react-icons/fa';
 import { HiMenu } from 'react-icons/hi';

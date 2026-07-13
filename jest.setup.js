@@ -82,6 +82,17 @@ jest.mock('next-i18next', () => ({
   appWithTranslation: (component) => component
 }));
 
+jest.mock('next-i18next/pages', () => ({
+  useTranslation: () => ({
+    t: (key) => key,
+    i18n: {
+      changeLanguage: jest.fn(),
+      language: 'en'
+    }
+  }),
+  appWithTranslation: (component) => component
+}));
+
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
   value: jest.fn().mockImplementation((query) => ({

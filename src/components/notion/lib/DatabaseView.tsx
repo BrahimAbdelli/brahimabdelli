@@ -4,7 +4,7 @@ import { Fragment, useMemo, useState } from 'react';
 import classNames from 'classnames';
 import { formatInTimeZone } from 'date-fns-tz';
 import { sortBy } from 'lodash';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { SiNotion } from 'react-icons/si';

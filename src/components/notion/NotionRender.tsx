@@ -5,7 +5,7 @@
 import type React from 'react';
 
 import classNames from 'classnames';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import Link from 'next/link';
 import { GrLinkNext, GrLinkPrevious } from 'react-icons/gr';
 import { HiHome, HiMenu } from 'react-icons/hi';

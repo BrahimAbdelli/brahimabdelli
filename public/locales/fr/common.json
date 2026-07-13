@@ -15,7 +15,7 @@
     "name": "Brahim Abdelli",
     "hello": "Salut! C'est moi",
     "description": "Je construis des choses.",
-    "location": "Nantes, France",
+    "location": "Paris, France",
     "bio": "Ingénieur logiciel, je développe des backends robustes avec NestJS & Spring Boot et des frontends soignés avec React & Angular. Tous mes projets sont sur GitHub, prêts à être forkés et explorés.",
     "links": {
       "email": "Email",

@@ -1,8 +1,8 @@
 import React from 'react';
 
 import type { GetServerSideProps, GetServerSidePropsResult } from 'next';
-import { useTranslation } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { useTranslation } from 'next-i18next/pages';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import { useRouter } from 'next/router';
 
 import { featureFlags } from 'src/lib/featureFlags';

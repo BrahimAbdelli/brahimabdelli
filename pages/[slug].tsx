@@ -1,7 +1,7 @@
 import type React from 'react';
 
 import type { GetStaticPaths, GetStaticProps } from 'next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 
 import { featureFlags } from 'src/lib/featureFlags';
 import { richTextToPlainText } from 'src/components/notion/lib/utils';

@@ -1,5 +1,4 @@
-import { Client, LogLevel } from '@notionhq/client';
-import type { QueryDatabaseParameters } from '@notionhq/client/build/src/api-endpoints';
+import { Client, LogLevel, type QueryDataSourceParameters } from '@notionhq/client';
 import { sortBy } from 'lodash';
 
 import { siteConfig } from 'site-config';
@@ -39,7 +38,7 @@ type BlocksParams = {
 
 type SearchParams = {
   searchValue: string;
-  filter?: 'page' | 'database';
+  filter?: 'page' | 'data_source';
   direction?: 'ascending' | 'descending';
 };
 
@@ -191,8 +190,8 @@ export class NotionClient {
     pageSize?: number;
     startCursor?: string;
   }): Promise<NotionDatabasesQuery> {
-    const database = (await this.notion.databases.query({
-      database_id: querys.id,
+    const database = (await this.notion.dataSources.query({
+      data_source_id: querys.id,
       ...(querys.startCursor !== undefined && { start_cursor: querys.startCursor }),
       ...(querys.pageSize !== undefined && { page_size: querys.pageSize })
     })) as unknown as NotionDatabasesQuery;
@@ -202,15 +201,15 @@ export class NotionClient {
 
   async getAllPageInDatabase(querys: {
     databaseId: string;
-    filter?: QueryDatabaseParameters['filter'];
-    sorts?: QueryDatabaseParameters['sorts'];
+    filter?: QueryDataSourceParameters['filter'];
+    sorts?: QueryDataSourceParameters['sorts'];
   }): Promise<NotionDatabasesQuery> {
     let database = {} as NotionDatabasesQuery;
     const blocks: NotionDatabasesQuery['results'] = [];
 
     do {
-      const getDatabase = (await this.notion.databases.query({
-        database_id: querys.databaseId,
+      const getDatabase = (await this.notion.dataSources.query({
+        data_source_id: querys.databaseId,
         ...(querys.sorts !== undefined && { sorts: querys.sorts }),
         ...(querys.filter !== undefined && { filter: querys.filter }),
         ...(database?.next_cursor != null && { start_cursor: database.next_cursor })
@@ -253,8 +252,8 @@ export class NotionClient {
     let start_cursor: undefined | string;
 
     do {
-      const search = (await this.notion.databases.query({
-        database_id: siteConfig.notion.baseBlock,
+      const search = (await this.notion.dataSources.query({
+        data_source_id: siteConfig.notion.baseBlock,
         filter: {
           property: 'title',
           title: {
@@ -297,7 +296,7 @@ export class NotionClient {
           sort: { direction, timestamp: 'last_edited_time' as const }
         }),
         ...(start_cursor !== undefined && { start_cursor })
-      })) as NotionSearch;
+      })) as unknown as NotionSearch;
 
       if (Array.isArray(search?.results) && search.results.length > 0) {
         results.push(...search.results);
@@ -402,7 +401,7 @@ export class NotionClient {
     };
     databaseProperties?: DatabasesRetrieveProperties;
   }) {
-    const filter = [] as Array<QueryDatabaseParameters['filter']>;
+    const filter = [] as Array<QueryDataSourceParameters['filter']>;
     if (querys.filter?.category) {
       filter.push({
         property: 'category',
@@ -546,9 +545,9 @@ export class NotionClient {
   }
 
   async searchSlug(querys: { slug: string; property: string }) {
-    const search = (await this.notion.databases
+    const search = (await this.notion.dataSources
       .query({
-        database_id: siteConfig.notion.baseBlock,
+        data_source_id: siteConfig.notion.baseBlock,
         filter: {
           property: querys.property,
           rich_text: {

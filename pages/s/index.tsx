@@ -1,6 +1,6 @@
 import type { GetStaticProps, GetStaticPropsResult, NextPage } from 'next';
-import { useTranslation } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { useTranslation } from 'next-i18next/pages';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 
 import { featureFlags } from 'src/lib/featureFlags';
 import type { BlogProperties } from 'src/types/notion';
